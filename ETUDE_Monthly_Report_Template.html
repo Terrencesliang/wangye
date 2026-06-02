@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>伊蒂之屋 (ETUDE) 运营报告</title>
+<style>
+/* ============================================================
+   CSS Variables & Theme
+   ============================================================ */
+:root {
+  --pink:        #FFC5D3;
+  --pink-dark:   #F0A0B5;
+  --pink-deep:   #D4687C;
+  --pink-light:  #FFF0F4;
+  --text:        #333;
+  --text-mid:    #666;
+  --text-light:  #999;
+  --bg:          #f9f9f9;
+  --white:       #fff;
+  --green:       #4CAF50;
+  --orange:      #FF9800;
+  --red:         #f44336;
+  --blue:        #2196F3;
+  --border:      #e8e8e8;
+  --shadow:      0 2px 12px rgba(0,0,0,0.06);
+  --radius:      12px;
+  --radius-sm:   8px;
+  --max-w:       1280px;
+}
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+
+/* ============================================================
+   Header
+   ============================================================ */
+.report-header {
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+  color: #fff; text-align: center; padding: 40px 0 36px;
+  position: relative; overflow: hidden;
+}
+.report-header::after {
+  content: '';
+  position: absolute; top: -60%; left: -40%; width: 200%; height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,.10), transparent 60%);
+  pointer-events: none;
+}
+.header-inner { position: relative; z-index: 1; }
+
+.logo {
+  display: inline-flex; align-items: center; gap: 12px; margin-bottom: 14px;
+}
+.logo-icon {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255,255,255,.20); border: 2px solid rgba(255,255,255,.35);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 700;
+}
+.logo-text { font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+
+.header-title  { font-size: 17px; opacity: .88; margin-bottom: 4px; }
+.header-sub    { font-size: 14px; opacity: .72; margin-bottom: 6px; }
+.header-date   { font-size: 12px; opacity: .58; }
+.header-update { font-size: 11px; opacity: .45; margin-top: 4px; }
+
+/* ============================================================
+   Sections
+   ============================================================ */
+.section { padding: 32px 0; }
+
+.sec-title {
+  font-size: 22px; font-weight: 700; margin-bottom: 20px;
+  padding-bottom: 10px; border-bottom: 3px solid var(--pink);
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-title .icon { font-size: 22px; }
+
+/* ============================================================
+   KPI Cards Grid
+   ============================================================ */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.kpi-card {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: transform .15s, box-shadow .15s;
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+
+.kpi-name {
+  text-align: center; padding: 12px 10px 8px;
+  font-size: 13px; font-weight: 600; color: var(--text-mid);
+}
+
+.kpi-compare { display: flex; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.kpi-target, .kpi-actual { flex: 1; text-align: center; padding: 12px 6px; }
+.kpi-target { background: var(--pink-light); }
+.kpi-actual { background: #f4f4f4; }
+
+.kpi-label { font-size: 10px; color: var(--text-light); margin-bottom: 3px; }
+.kpi-target .kpi-label { color: var(--pink-dark); font-weight: 600; }
+.kpi-actual .kpi-label { color: var(--text-mid); font-weight: 600; }
+
+.kpi-value { font-size: 20px; font-weight: 700; }
+.kpi-target .kpi-value { color: var(--pink-dark); }
+.kpi-actual .kpi-value  { color: var(--text); }
+
+.kpi-unit { font-size: 11px; font-weight: 400; }
+.kpi-target .kpi-unit { color: var(--pink-dark); }
+.kpi-actual .kpi-unit  { color: var(--text-mid); }
+
+.kpi-footer { padding: 10px; text-align: center; }
+.kpi-rate-label { font-size: 10px; color: var(--text-light); margin-bottom: 5px; }
+
+.progress { height: 7px; background: #eee; border-radius: 4px; overflow: hidden; margin-bottom: 3px; }
+.progress-fill { height: 100%; border-radius: 4px; }
+.progress-fill.green  { background: var(--green); }
+.progress-fill.orange { background: var(--orange); }
+.progress-fill.red    { background: var(--red); }
+
+.kpi-rate { font-size: 12px; font-weight: 600; }
+.kpi-rate.green  { color: var(--green); }
+.kpi-rate.orange { color: var(--orange); }
+.kpi-rate.red    { color: var(--red); }
+
+/* Placeholder style */
+.placeholder {
+  color: var(--text-light);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ============================================================
+   Channel Accordion
+   ============================================================ */
+.channel-list { display: flex; flex-direction: column; gap: 12px; }
+
+.channel-block {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+  border-left: 4px solid var(--pink);
+}
+.channel-block[open] { border-left-color: var(--pink-dark); }
+
+.channel-block summary {
+  padding: 16px 20px; cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; user-select: none; font-weight: 600;
+}
+.channel-block summary::-webkit-details-marker { display: none; }
+.channel-block summary::after {
+  content: '\25B8'; font-size: 11px; color: var(--text-light);
+  transition: transform .25s; flex-shrink: 0;
+}
+.channel-block[open] summary::after { transform: rotate(90deg); }
+
+.ch-summary { display: flex; align-items: center; gap: 10px; }
+.ch-icon   { font-size: 22px; }
+.ch-name   { font-size: 16px; font-weight: 700; }
+
+.ch-preview {
+  font-size: 12px; color: var(--text-mid);
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+.ch-preview .up   { color: var(--green);  font-weight: 600; }
+.ch-preview .down { color: var(--orange); font-weight: 600; }
+
+.ch-detail { padding: 0 20px 20px; border-top: 1px solid var(--border); }
+.ch-detail h4 {
+  font-size: 14px; font-weight: 700; margin: 18px 0 10px;
+  padding-left: 10px; border-left: 3px solid var(--pink);
+}
+
+/* ============================================================
+   Tables
+   ============================================================ */
+.tbl-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 14px; }
+
+table.sortable { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 500px; }
+
+table.sortable thead th {
+  background: var(--pink-light); color: var(--text);
+  font-weight: 700; padding: 10px 12px; text-align: left;
+  border-bottom: 2px solid var(--pink); white-space: nowrap;
+  cursor: pointer; user-select: none; position: relative;
+}
+table.sortable thead th:hover { background: #ffe8ee; }
+table.sortable thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+table.sortable thead th:last-child  { border-radius: 0 var(--radius-sm) 0 0; }
+
+table.sortable thead th .sort-arrow {
+  margin-left: 4px; font-size: 10px; opacity: .35;
+}
+table.sortable thead th.sort-asc .sort-arrow,
+table.sortable thead th.sort-desc .sort-arrow { opacity: 1; color: var(--pink-dark); }
+
+table.sortable tbody td {
+  padding: 9px 12px; border-bottom: 1px solid var(--border);
+}
+table.sortable tbody tr:nth-child(even) { background: #fcfcfc; }
+table.sortable tbody tr:hover { background: var(--pink-light); }
+
+/* ============================================================
+   Status Badges
+   ============================================================ */
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 12px;
+  font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.badge.red    { background: #ffebee; color: #d32f2f; }
+.badge.green  { background: #e8f5e9; color: #2e7d32; }
+.badge.orange { background: #fff3e0; color: #ef6c00; }
+.badge.yellow { background: #fffde7; color: #f9a825; }
+.badge.blue   { background: #e3f2fd; color: #1565c0; }
+
+/* ============================================================
+   Inventory KPI Grid (4-column)
+   ============================================================ */
+.inv-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-bottom: 24px;
+}
+
+/* ============================================================
+   Timeline
+   ============================================================ */
+.timeline {
+  display: flex; gap: 0; overflow-x: auto;
+  padding: 18px 0; position: relative;
+}
+.timeline::before {
+  content: ''; position: absolute; top: 50%; left: 0; right: 0;
+  height: 3px; background: var(--border); z-index: 0;
+}
+.tl-item {
+  flex: 1; min-width: 90px; text-align: center;
+  position: relative; z-index: 1; padding: 0 6px;
+}
+.tl-dot {
+  width: 14px; height: 14px; border-radius: 50%; margin: 0 auto 8px;
+  border: 3px solid #fff; box-shadow: 0 0 0 2px var(--border);
+}
+.tl-date  { font-size: 11px; color: var(--text-light); margin-bottom: 4px; }
+.tl-event { font-size: 12px; font-weight: 600; }
+.tl-desc  { font-size: 10px; color: var(--text-mid); line-height: 1.3; }
+
+/* ============================================================
+   Risk & Opportunity
+   ============================================================ */
+.risk-opp {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+
+.risk, .opp {
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+}
+.risk { background: #fff5f5; border: 1px solid #ffcdd2; }
+.opp  { background: #f1f8e9; border: 1px solid #c8e6c9; }
+
+.risk h3, .opp h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.risk h3 { color: #c62828; }
+.opp h3  { color: #2e7d32; }
+
+.risk ul, .opp ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.risk li, .opp li {
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  font-size: 12px; line-height: 1.5;
+}
+.risk li { background: #ffebee; color: #b71c1c; }
+.opp li  { background: #e8f5e9; color: #1b5e20; }
+
+.lvl {
+  display: inline-block; padding: 1px 7px; border-radius: 10px;
+  font-size: 10px; font-weight: 600; margin-right: 6px;
+}
+.lvl.high { background: #ffcdd2; color: #c62828; }
+.lvl.mid  { background: #ffe0b2; color: #e65100; }
+.lvl.chance { background: #c8e6c9; color: #2e7d32; }
+
+/* ============================================================
+   Supply Chain panels
+   ============================================================ */
+.sc-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px;
+}
+.sc-panel {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px 20px;
+  border-top: 3px solid var(--pink);
+}
+.sc-panel h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.sc-panel ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.sc-panel li {
+  font-size: 12px; color: var(--text-mid); padding: 7px 10px;
+  background: var(--bg); border-radius: var(--radius-sm);
+  border-left: 3px solid var(--pink-light); line-height: 1.5;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.report-footer {
+  background: var(--text); color: #bbb; padding: 24px 0;
+  text-align: center; font-size: 12px; line-height: 1.8;
+}
+.report-footer .btn-row { margin-bottom: 10px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 9px 22px; border: none; border-radius: 20px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background .2s, transform .1s;
+  font-family: inherit; color: #fff;
+}
+.btn-pink { background: var(--pink); }
+.btn-pink:hover { background: var(--pink-dark); transform: scale(1.03); }
+.btn-pink:active { transform: scale(.97); }
+.btn-outline { background: transparent; border: 1px solid #666; color: #aaa; }
+.btn-outline:hover { border-color: #aaa; color: #fff; }
+
+/* ============================================================
+   Shortcut Nav (top)
+   ============================================================ */
+.quick-nav {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 0; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.nav-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 20px;
+  display: flex; gap: 0; overflow-x: auto;
+}
+.nav-inner a {
+  display: block; padding: 12px 16px; font-size: 13px;
+  color: var(--text-mid); text-decoration: none; white-space: nowrap;
+  border-bottom: 2px solid transparent; transition: all .2s;
+}
+.nav-inner a:hover { color: var(--pink-dark); border-bottom-color: var(--pink); }
+
+/* ============================================================
+   Print
+   ============================================================ */
+@media print {
+  body { background: #fff; font-size: 11px; }
+  .quick-nav, .btn { display: none !important; }
+  .report-header {
+    background: var(--pink) !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    padding: 20px 0;
+  }
+  .kpi-target { background: var(--pink-light) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kpi-actual { background: #f4f4f4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .channel-block, .kpi-card, .risk, .opp, .sc-panel { break-inside: avoid; }
+  .section { padding: 16px 0; }
+  .sec-title { font-size: 17px; }
+  .kpi-card { box-shadow: none; border: 1px solid var(--border); }
+  @page { size: A4 landscape; margin: 10mm; }
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1024px) {
+  .inv-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .logo-text { font-size: 22px; }
+  .header-title { font-size: 15px; }
+
+  .kpi-grid { grid-template-columns: 1fr; }
+
+  .inv-grid { grid-template-columns: 1fr; }
+
+  .ch-preview { display: none; }
+  .channel-block summary { padding: 14px 16px; }
+  .ch-detail { padding: 0 14px 16px; }
+
+  .risk-opp { grid-template-columns: 1fr; }
+  .sc-grid  { grid-template-columns: 1fr; }
+
+  .timeline {
+    flex-direction: column; gap: 12px;
+  }
+  .timeline::before {
+    top: 0; bottom: 0; left: 13px; width: 3px; height: auto;
+  }
+  .tl-item {
+    text-align: left; padding-left: 28px; min-width: auto;
+  }
+  .tl-dot { position: absolute; left: 7px; top: 5px; margin: 0; }
+
+  .tbl-wrapper { margin-left: -14px; margin-right: -14px; padding: 0 14px; }
+
+  .nav-inner { justify-content: flex-start; }
+  .nav-inner a { font-size: 11px; padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== QUICK NAV ==================== -->
+<nav class="quick-nav" id="topNav">
+  <div class="nav-inner">
+    <a href="#kpi">📊 KPI</a>
+    <a href="#channels">🎯 渠道</a>
+    <a href="#inventory">📦 库存</a>
+    <a href="#calendar">📅 日历</a>
+    <a href="#risks">⚖ 风险/机会</a>
+    <a href="#actions">✅ 行动</a>
+  </div>
+</nav>
+
+<!-- ==================== HEADER ==================== -->
+<header class="report-header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">E</div>
+      <span class="logo-text">伊蒂之屋 ETUDE</span>
+    </div>
+    <div class="header-title">中国市场月度运营报告</div>
+    <div class="header-sub" id="dynamicSubtitle">[自动计算中…]</div>
+    <div class="header-date" id="reportGenDate">[自动计算中…]</div>
+    <div class="header-update" id="dataUpdateNote">[文本: 最近数据更新日期备注]</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ==================== KPI OVERVIEW ==================== -->
+  <section class="section" id="kpi">
+    <h2 class="sec-title"><span class="icon">📊</span> 核心KPI概览</h2>
+    <div class="kpi-grid" id="kpiContainer">
+      <!-- KPI cards rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== CHANNEL WAR ROOMS ==================== -->
+  <section class="section" id="channels">
+    <h2 class="sec-title"><span class="icon">🎯</span> 分渠道作战室</h2>
+    <div class="channel-list" id="channelContainer">
+      <!-- Channel blocks rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== INVENTORY & SUPPLY CHAIN ==================== -->
+  <section class="section" id="inventory">
+    <h2 class="sec-title"><span class="icon">📦</span> 库存与供应链健康度看板</h2>
+
+    <!-- Inventory KPI Cards -->
+    <div class="inv-grid" id="invKpiContainer">
+      <!-- Inventory KPI cards rendered by JS -->
+    </div>
+
+    <!-- SKU Alert Table -->
+    <h4 id="skuAlertTitle">⚠ 重点SKU库存预警表</h4>
+    <div class="tbl-wrapper">
+      <table class="sortable" id="skuAlertTable">
+        <thead>
+          <tr>
+            <th data-sort="string">SKU编号 / 品名 <span class="sort-arrow">▲▼</span></th>
+            <th data-sort="string">所属系列 <span class="sort-arrow">▲▼</span></th>
+            <th data-sort="number">当前可售天数 <span class="sort-arrow">▲▼</span></th>
+            <th data-sort="number">安全库存天数 <span class="sort-arrow">▲▼</span></th>
+            <th data-sort="string">状态 <span class="sort-arrow">▲▼</span></th>
+            <th data-sort="string">建议动作 <span class="sort-arrow">▲▼</span></th>
+          </tr>
+        </thead>
+        <tbody id="skuAlertBody">
+          <!-- SKU rows rendered by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Supply Chain KPIs -->
+    <div class="sc-grid" id="scContainer">
+      <!-- Supply chain panel rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== MARKETING CALENDAR ==================== -->
+  <section class="section" id="calendar">
+    <h2 class="sec-title"><span class="icon">📅</span> 营销活动日历</h2>
+    <div class="timeline" id="timelineContainer">
+      <!-- Timeline items rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== RISK & OPPORTUNITY ==================== -->
+  <section class="section" id="risks">
+    <h2 class="sec-title"><span class="icon">⚖</span> 风险与机会看板</h2>
+    <div class="risk-opp" id="riskOppContainer">
+      <!-- Risk & Opportunity panels rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== ACTION ITEMS ==================== -->
+  <section class="section" id="actions">
+    <h2 class="sec-title"><span class="icon">✅</span> 下月重点行动项</h2>
+    <div class="tbl-wrapper">
+      <table class="sortable" id="actionTable">
+        <thead>
+          <tr>
+            <th data-sort="string">行动项 <span class="sort-arrow">▲▼</span></th>
+            <th data-sort="string">负责人 <span class="sort-arrow">▲▼</span></th>
+            <th data-sort="string">截止日期 <span class="sort-arrow">▲▼</span></th>
+            <th data-sort="string">优先级 <span class="sort-arrow">▲▼</span></th>
+          </tr>
+        </thead>
+        <tbody id="actionBody">
+          <!-- Action rows rendered by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="report-footer">
+  <div class="container">
+    <div class="btn-row">
+      <button class="btn btn-pink" onclick="window.print()" title="打印或导出为PDF">🖨 打印 / 导出PDF</button>
+      <button class="btn btn-outline" onclick="scrollToTop()" title="回到顶部">⬆ 回到顶部</button>
+    </div>
+    <p>[文本: 数据来源声明 — 天猫生意参谋 · 京东商智 · 抖音电商罗盘 · 小红书聚光平台 · 吉客云ERP · B2B分销系统]</p>
+    <p style="font-weight:600; color:var(--pink);">*** 本报告数据来源于企微智能表 ***</p>
+    <p>本报告机密等级：内部 | 伊蒂之屋 (ETUDE) 中国运营团队</p>
+    <p style="margin-top:6px; opacity:.4;">© <span id="footerYear"></span> ETUDE China Operations · 模板版本 v1.0</p>
+  </div>
+</footer>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+'use strict';
+
+// ============================================================
+// 1. Date Utilities — auto-calculate current & previous month
+// ============================================================
+(function initDates() {
+  var now = new Date();
+  var y  = now.getFullYear();
+  var m  = now.getMonth() + 1; // 1-12
+  var prevM = m === 1 ? 12 : m - 1;
+  var prevY = m === 1 ? y - 1 : y;
+
+  // Format: YYYY年MM月
+  document.getElementById('dynamicSubtitle').textContent =
+    y + '年' + m + '月 规划  VS  ' + prevY + '年' + prevM + '月 复盘';
+
+  // Report generation date
+  document.getElementById('reportGenDate').textContent =
+    '报告生成日期：' + y + '年' + m + '月' + now.getDate() + '日';
+
+  // Footer year
+  document.getElementById('footerYear').textContent = y;
+})();
+
+// ============================================================
+// 2. Data Store — all report data in one place; swap to update
+// ============================================================
+var DATA = {
+
+  // ---- KPI Cards ----
+  kpis: [
+    { name: '💰 全渠道GMV（万元）',          target: '[数据: 500]',    actual: '[数据: 480]',   unit: '万',   rate: '[数据: 96%]',  bar: 96,  color: 'green'  },
+    { name: '📈 市场费用ROI',                target: '[数据: 1:1.8]', actual: '[数据: 1:1.65]', unit: '',    rate: '[数据: 92%]',  bar: 92,  color: 'orange' },
+    { name: '💬 小红书总互动量（万）',        target: '[数据: 10]',    actual: '[数据: 8.5]',   unit: '万',  rate: '[数据: 85%]',  bar: 85,  color: 'orange' },
+    { name: '🎯 新客获取成本（元）',          target: '[数据: 120]',   actual: '[数据: 135]',   unit: '元',  rate: '[数据: -]',    bar: 89,  color: 'orange' },
+    { name: '🔄 会员复购率',                  target: '[数据: 25%]',   actual: '[数据: 23%]',   unit: '',    rate: '[数据: 92%]',  bar: 92,  color: 'orange' },
+    { name: '📦 退货率',                      target: '[数据: <8%]',   actual: '[数据: 7.2%]',  unit: '',    rate: '[数据: 达标]', bar: 90,  color: 'green'  }
+  ],
+
+  // ---- Channels ----
+  channels: [
+    {
+      icon: '📕', name: '小红书',
+      preview: '<span>GMV目标: [数据: ¥35万]</span><span>上月: <span class="up">[数据: ¥32.1万]</span></span>',
+      rows: [
+        { metric: '笔记发布数',         target: '[数据: 20篇]', actual: '[数据: 18篇]', trend: '[数据: ↑]', rate: '[数据: 90%]'   },
+        { metric: '爆文率 (>1000赞)',    target: '[数据: 15%]',  actual: '[数据: 12%]',  trend: '[数据: ↓]', rate: '[数据: 80%]'   },
+        { metric: '聚光投流ROI',         target: '[数据: 1.5]',  actual: '[数据: 1.3]',  trend: '[数据: ↓]', rate: '[数据: 87%]'   }
+      ],
+      insight: '[文本: 小红书本月核心策略说明 — 待填写]'
+    },
+    {
+      icon: '🐱', name: '天猫',
+      preview: '<span>GMV目标: [数据: ¥300万]</span><span>上月: <span class="down">[数据: ¥280万]</span></span>',
+      rows: [
+        { metric: 'GMV（万元）',  target: '[数据: 300]',     actual: '[数据: 280]',     trend: '[数据: ↓]', rate: '[数据: 93%]' },
+        { metric: '支付转化率',   target: '[数据: 2.5%]',    actual: '[数据: 2.3%]',    trend: '[数据: ↓]', rate: '[数据: 92%]' },
+        { metric: '新客占比',     target: '[数据: 40%]',     actual: '[数据: 38%]',     trend: '[数据: ↑]', rate: '[数据: 95%]' }
+      ],
+      insight: '[文本: 天猫本月核心策略说明 — 待填写]'
+    },
+    {
+      icon: '🐶', name: '京东',
+      preview: '<span>GMV目标: [数据: ¥45万]</span><span>上月: <span class="up">[数据: ¥41.8万]</span></span>',
+      rows: [
+        { metric: 'GMV（万元）',   target: '[数据: 45]',     actual: '[数据: 41.8]',    trend: '[数据: ↑]', rate: '[数据: 93%]' },
+        { metric: '自营订单占比',   target: '[数据: 65%]',    actual: '[数据: 62%]',     trend: '[数据: ↑]', rate: '[数据: 95%]' },
+        { metric: '妥投率',        target: '[数据: 99%]',    actual: '[数据: 98.5%]',   trend: '[数据: ↑]', rate: '[数据: 99%]' }
+      ],
+      insight: '[文本: 京东本月核心策略说明 — 待填写]'
+    },
+    {
+      icon: '🎵', name: '抖音',
+      preview: '<span>GMV目标: [数据: ¥22万]</span><span>上月: <span class="up">[数据: ¥19.8万]</span></span>',
+      rows: [
+        { metric: 'GMV（万元）',    target: '[数据: 22]',     actual: '[数据: 19.8]',    trend: '[数据: ↑]', rate: '[数据: 90%]' },
+        { metric: '直播场次',       target: '[数据: 28场]',   actual: '[数据: 24场]',    trend: '[数据: ↑]', rate: '[数据: 86%]' },
+        { metric: '直播间转化率',    target: '[数据: 2.8%]',   actual: '[数据: 2.5%]',    trend: '[数据: ↓]', rate: '[数据: 89%]' }
+      ],
+      insight: '[文本: 抖音本月核心策略说明 — 待填写]'
+    },
+    {
+      icon: '🤝', name: 'B2B分销',
+      preview: '<span>GMV目标: [数据: ¥6万]</span><span>上月: <span class="up">[数据: ¥5.4万]</span></span>',
+      rows: [
+        { metric: 'GMV（万元）',    target: '[数据: 6]',      actual: '[数据: 5.4]',     trend: '[数据: ↑]', rate: '[数据: 90%]' },
+        { metric: '活跃分销商',      target: '[数据: 18家]',   actual: '[数据: 15家]',    trend: '[数据: ↑]', rate: '[数据: 83%]' },
+        { metric: '分销商复购率',    target: '[数据: 65%]',    actual: '[数据: 62%]',     trend: '[数据: ↑]', rate: '[数据: 95%]' }
+      ],
+      insight: '[文本: B2B分销本月核心策略说明 — 待填写]'
+    },
+    {
+      icon: '🏬', name: '线下门店',
+      preview: '<span>GMV目标: [数据: ¥2万]</span><span>上月: <span class="down">[数据: ¥1.6万]</span></span>',
+      rows: [
+        { metric: 'GMV（万元）',    target: '[数据: 2]',      actual: '[数据: 1.6]',     trend: '[数据: ↓]', rate: '[数据: 80%]' },
+        { metric: '单店日均客流',    target: '[数据: 35人]',   actual: '[数据: 28人]',    trend: '[数据: ↓]', rate: '[数据: 80%]' },
+        { metric: '试妆转化率',      target: '[数据: 25%]',    actual: '[数据: 22%]',     trend: '[数据: ↑]', rate: '[数据: 88%]' }
+      ],
+      insight: '[文本: 线下门店本月核心策略说明 — 待填写]'
+    }
+  ],
+
+  // ---- Inventory KPI cards (4 cards) ----
+  invKpis: [
+    { name: '📊 整体售罄率',        target: '[数据: 75%]',     actual: '[数据: 70%]',      unit: '',   rate: '[数据: 93%]',             bar: 93,  color: 'orange', cls: '' },
+    { name: '📦 库存周转天数',       target: '[数据: ≤60天]',  actual: '[数据: 68天]',     unit: '',   rate: '[数据: 超目标 13%]',      bar: 100, color: 'orange', cls: 'warn-orange' },
+    { name: '⏳ 滞销库存(>90天)占比', target: '[数据: <5%]',    actual: '[数据: 7%]',       unit: '',   rate: '[数据: 超标]',             bar: 100, color: 'orange', cls: 'warn-orange' },
+    { name: '🚨 缺货SKU数',          target: '[数据: 0]',      actual: '[数据: 3]',        unit: '个', rate: '[数据: 需紧急处理]',       bar: 100, color: 'red',    cls: 'critical-red' }
+  ],
+
+  // ---- SKU Alert Table ----
+  skuAlerts: [
+    { sku: '柔焦蜜粉 #21',     series: '定妆系列', days: 8,    safety: 15,  status: '紧缺', statusCls: 'red',    action: '紧急调拨，优先排产' },
+    { sku: '眉笔 #02灰棕',     series: '眉部系列', days: 45,   safety: 30,  status: '健康', statusCls: 'green',  action: '保持正常补货'       },
+    { sku: '旧款唇釉 #12',     series: '经典系列', days: 120,  safety: 60,  status: '滞销', statusCls: 'orange', action: '规划促销清仓'       },
+    { sku: '新品眼影盘',       series: '夏季限定', days: 20,   safety: 25,  status: '观察', statusCls: 'yellow', action: '监控动销，准备补单' }
+  ],
+
+  // ---- Supply Chain KPIs ----
+  scData: {
+    left: {
+      title: '🚚 采购与物流',
+      items: [
+        '平均采购到货周期：<strong>[数据: 35天]</strong> <span style="color:var(--orange)">（目标: ≤30天）</span>',
+        '到货及时率：<strong>[数据: 92%]</strong> <span style="color:var(--orange)">（目标: ≥95%）</span>'
+      ]
+    },
+    right: {
+      title: '✅ 供应商质量',
+      items: [
+        '批次合格率：<strong>[数据: 98.5%]</strong> <span style="color:var(--orange)">（目标: ≥99%）</span>',
+        '核心供应商备选数：<strong>[数据: 2家]</strong> <span style="color:var(--orange)">（目标: ≥3家）</span>'
+      ]
+    }
+  },
+
+  // ---- Marketing Timeline ----
+  timeline: [
+    { date: '[日期: 6/1-6/3]',   event: '618开门红',      desc: '全渠道大促启动',           color: '#E91E63' },
+    { date: '[日期: 6/5-6/12]',  event: '夏日持妆挑战赛',  desc: '小红书专题UGC活动',        color: '#FFC5D3' },
+    { date: '[日期: 6/10-6/12]', event: '天猫超品日',      desc: '伊蒂之屋品牌专场',         color: '#9C27B0' },
+    { date: '[日期: 6/15-6/18]', event: '618狂欢日',       desc: '全渠道冲刺+限量礼盒',      color: '#F44336' },
+    { date: '[日期: 6/20-6/22]', event: '夏至美妆节',      desc: '线下门店主题活动',          color: '#2196F3' },
+    { date: '[日期: 6/25-6/28]', event: '新品首发',         desc: '唇部精华全渠道上新',       color: '#FF5722' },
+    { date: '[日期: 6/29-6/30]', event: '月度复盘',         desc: '数据汇总+下月策略调整',    color: '#4CAF50' },
+    { date: '[日期: 待定]',       event: '[文本: 自定义活动]', desc: '[文本: 活动描述]',       color: '#FF9800' }
+  ],
+
+  // ---- Risk & Opportunity ----
+  risks: [
+    { lvl: 'high', text: '<strong>竞品7月大促冲击：</strong>CLIO、UNNY等韩系竞品预告大促活动，预估分流显著。' },
+    { lvl: 'high', text: '<strong>库存周转压力：</strong>部分SKU库存天数超360天，存在效期过期风险。' },
+    { lvl: 'mid',  text: '<strong>物流履约延迟：</strong>大促期间第三方物流可能爆仓，需提前确认运力。' }
+  ],
+  opps: [
+    { lvl: 'chance', text: '<strong>唇部精华新品差异化：</strong>水光唇精华赛道竞品空白，预估月GMV ¥5-8万。（预计收益: 高）' },
+    { lvl: 'chance', text: '<strong>小红书暑期流量扶持：</strong>6-8月美妆类目流量激励，预计额外曝光10-15万。（预计收益: 中）' },
+    { lvl: 'chance', text: '<strong>618高转化窗口：</strong>大促期间美妆转化率提升2-3倍，加大组合套装投放。（预计收益: 高）' }
+  ],
+
+  // ---- Action Items ----
+  actions: [
+    { item: '完成618开门红活动页面上线及素材审核',            owner: '[负责人: 运营部]',          deadline: '[日期: 6/1]',  priority: 'P0' },
+    { item: '各渠道618专属SKU组合定价方案确认',               owner: '[负责人: 运营部]',          deadline: '[日期: 6/3]',  priority: 'P0' },
+    { item: '优化7月投流素材，目标ROI提升至1:1.8',            owner: '[负责人: 内容部+运营部]',   deadline: '[日期: 6/10]', priority: 'P1' },
+    { item: '吉客云滞销SKU盘点报告输出及清仓方案',            owner: '[负责人: 供应链]',          deadline: '[日期: 6/10]', priority: 'P1' },
+    { item: '唇部精华新品全渠道上线准备',                     owner: '[负责人: 运营部+内容部]',   deadline: '[日期: 6/12]', priority: 'P1' },
+    { item: '制定7月竞品应对策略（CLIO/UNNY大促冲击预案）',    owner: '[负责人: 运营部]',          deadline: '[日期: 6/20]', priority: 'P1' },
+    { item: '618后全渠道数据复盘 & 7月策略初稿',              owner: '[负责人: 运营部]',          deadline: '[日期: 6/25]', priority: 'P1' }
+  ]
+};
+
+// ============================================================
+// 3. Render Functions — generate HTML from DATA
+// ============================================================
+
+// -- KPI Cards --
+(function renderKPIs() {
+  var container = document.getElementById('kpiContainer');
+  var html = '';
+  DATA.kpis.forEach(function(k) {
+    var barCls = 'progress-fill ' + (k.color === 'green' ? 'green' : 'orange');
+    html += '' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-name">' + k.name + '</div>' +
+        '<div class="kpi-compare">' +
+          '<div class="kpi-target"><div class="kpi-label">本月目标</div><div class="kpi-value">' + k.target + '<span class="kpi-unit">' + k.unit + '</span></div></div>' +
+          '<div class="kpi-actual"><div class="kpi-label">上月实际</div><div class="kpi-value">' + k.actual + '<span class="kpi-unit">' + k.unit + '</span></div></div>' +
+        '</div>' +
+        '<div class="kpi-footer">' +
+          '<div class="kpi-rate-label">达成状态</div>' +
+          '<div class="progress"><div class="' + barCls + '" style="width:' + k.bar + '%"></div></div>' +
+          '<div class="kpi-rate ' + (k.color === 'green' ? 'green' : 'orange') + '">' + k.rate + '</div>' +
+        '</div>' +
+      '</div>';
+  });
+  container.innerHTML = html;
+})();
+
+// -- Channel blocks --
+(function renderChannels() {
+  var container = document.getElementById('channelContainer');
+  var html = '';
+  DATA.channels.forEach(function(ch) {
+    html += '<details class="channel-block">' +
+      '<summary>' +
+        '<div class="ch-summary"><span class="ch-icon">' + ch.icon + '</span><span class="ch-name">' + ch.name + '</span></div>' +
+        '<div class="ch-preview">' + ch.preview + '</div>' +
+      '</summary>' +
+      '<div class="ch-detail">' +
+        '<h4>📊 目标 vs 实际对比</h4>' +
+        '<div class="tbl-wrapper"><table class="sortable"><thead><tr>' +
+          '<th data-sort="string">指标 <span class="sort-arrow">▲▼</span></th>' +
+          '<th data-sort="string">本月目标 <span class="sort-arrow">▲▼</span></th>' +
+          '<th data-sort="string">上月实际 <span class="sort-arrow">▲▼</span></th>' +
+          '<th data-sort="string">趋势 <span class="sort-arrow">▲▼</span></th>' +
+          '<th data-sort="string">达成率 <span class="sort-arrow">▲▼</span></th>' +
+        '</tr></thead><tbody>';
+
+    ch.rows.forEach(function(r) {
+      html += '<tr>' +
+        '<td><strong>' + r.metric + '</strong></td>' +
+        '<td style="color:var(--pink-dark);font-weight:700">' + r.target + '</td>' +
+        '<td>' + r.actual + '</td>' +
+        '<td>' + r.trend + '</td>' +
+        '<td>' + r.rate + '</td>' +
+      '</tr>';
+    });
+
+    html += '</tbody></table></div>' +
+        '<div class="insight" style="background:#FFFBF0;border-left:4px solid #FFC107;padding:12px 16px;border-radius:0 8px 8px 0;font-size:12px;color:var(--text-mid)">' +
+          '<strong style="display:block;margin-bottom:3px;font-size:13px;color:var(--text)">💡 核心洞察</strong>' +
+          ch.insight +
+        '</div>' +
+      '</div>' +
+    '</details>';
+  });
+  container.innerHTML = html;
+})();
+
+// -- Inventory KPI cards --
+(function renderInvKPIs() {
+  var container = document.getElementById('invKpiContainer');
+  var html = '';
+  DATA.invKpis.forEach(function(k) {
+    var barCls = 'progress-fill ' + (k.color === 'green' ? 'green' : k.color === 'red' ? 'red' : 'orange');
+    var rateCls = 'kpi-rate ' + (k.color === 'green' ? 'green' : k.color === 'red' ? 'red' : 'orange');
+    var actualCls = k.cls || '';
+    html += '' +
+      '<div class="kpi-card">' +
+        '<div class="kpi-name">' + k.name + '</div>' +
+        '<div class="kpi-compare">' +
+          '<div class="kpi-target"><div class="kpi-label">本月目标</div><div class="kpi-value">' + k.target + '</div></div>' +
+          '<div class="kpi-actual"><div class="kpi-label">上月实际</div><div class="kpi-value ' + actualCls + '">' + k.actual + '</div></div>' +
+        '</div>' +
+        '<div class="kpi-footer">' +
+          '<div class="kpi-rate-label">状态</div>' +
+          '<div class="progress"><div class="' + barCls + '" style="width:' + k.bar + '%"></div></div>' +
+          '<div class="' + rateCls + '">' + k.rate + '</div>' +
+        '</div>' +
+      '</div>';
+  });
+  container.innerHTML = html;
+})();
+
+// -- SKU Alert Table --
+(function renderSkuAlerts() {
+  var tbody = document.getElementById('skuAlertBody');
+  var html = '';
+  DATA.skuAlerts.forEach(function(s) {
+    html += '<tr>' +
+      '<td><strong>' + s.sku + '</strong></td>' +
+      '<td>' + s.series + '</td>' +
+      '<td>' + s.days + ' 天</td>' +
+      '<td>' + s.safety + ' 天</td>' +
+      '<td><span class="badge ' + s.statusCls + '">' + s.status + '</span></td>' +
+      '<td>' + s.action + '</td>' +
+    '</tr>';
+  });
+  tbody.innerHTML = html;
+})();
+
+// -- Supply Chain KPIs --
+(function renderSC() {
+  var container = document.getElementById('scContainer');
+  var left  = DATA.scData.left;
+  var right = DATA.scData.right;
+  var html = '' +
+    '<div class="sc-panel">' +
+      '<h4>' + left.title + '</h4>' +
+      '<ul>' + left.items.map(function(i) { return '<li>' + i + '</li>'; }).join('') + '</ul>' +
+    '</div>' +
+    '<div class="sc-panel">' +
+      '<h4>' + right.title + '</h4>' +
+      '<ul>' + right.items.map(function(i) { return '<li>' + i + '</li>'; }).join('') + '</ul>' +
+    '</div>';
+  container.innerHTML = html;
+})();
+
+// -- Marketing Timeline --
+(function renderTimeline() {
+  var container = document.getElementById('timelineContainer');
+  var html = '';
+  DATA.timeline.forEach(function(t) {
+    html += '' +
+      '<div class="tl-item">' +
+        '<div class="tl-dot" style="background:' + t.color + '"></div>' +
+        '<div class="tl-date">' + t.date + '</div>' +
+        '<div class="tl-event">' + t.event + '</div>' +
+        '<div class="tl-desc">' + t.desc + '</div>' +
+      '</div>';
+  });
+  container.innerHTML = html;
+})();
+
+// -- Risk & Opportunity --
+(function renderRiskOpp() {
+  var container = document.getElementById('riskOppContainer');
+  var riskHTML = '';
+  DATA.risks.forEach(function(r) {
+    riskHTML += '<li><span class="lvl ' + r.lvl + '">' +
+      (r.lvl === 'high' ? '高' : '中') +
+      '</span>' + r.text + '</li>';
+  });
+  var oppHTML = '';
+  DATA.opps.forEach(function(o) {
+    oppHTML += '<li><span class="lvl chance">机会</span>' + o.text + '</li>';
+  });
+  container.innerHTML = '' +
+    '<div class="risk"><h3>🔴 风险预警</h3><ul>' + riskHTML + '</ul></div>' +
+    '<div class="opp"><h3>🟢 增长机会</h3><ul>' + oppHTML + '</ul></div>';
+})();
+
+// -- Action Items --
+(function renderActions() {
+  var tbody = document.getElementById('actionBody');
+  var html = '';
+  DATA.actions.forEach(function(a) {
+    html += '<tr>' +
+      '<td>' + a.item + '</td>' +
+      '<td>' + a.owner + '</td>' +
+      '<td>' + a.deadline + '</td>' +
+      '<td><span class="badge ' + (a.priority === 'P0' ? 'red' : 'blue') + '">' + a.priority + '</span></td>' +
+    '</tr>';
+  });
+  tbody.innerHTML = html;
+})();
+
+// ============================================================
+// 4. Table Sort — click header to sort
+// ============================================================
+(function initSort() {
+  document.addEventListener('click', function(e) {
+    var th = e.target.closest('th[data-sort]');
+    if (!th) return;
+
+    var table  = th.closest('table.sortable');
+    var tbody  = table.querySelector('tbody');
+    if (!tbody) return;
+
+    var colIdx = Array.prototype.indexOf.call(th.parentNode.children, th);
+    var type   = th.getAttribute('data-sort'); // "string" or "number"
+    var rows   = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+
+    // Toggle sort direction
+    var isAsc = !th.classList.contains('sort-asc');
+    // Reset all headers
+    table.querySelectorAll('th').forEach(function(h) {
+      h.classList.remove('sort-asc', 'sort-desc');
+    });
+    th.classList.add(isAsc ? 'sort-asc' : 'sort-desc');
+
+    rows.sort(function(a, b) {
+      var cellA = (a.cells[colIdx] || {}).textContent || '';
+      var cellB = (b.cells[colIdx] || {}).textContent || '';
+      cellA = cellA.trim();
+      cellB = cellB.trim();
+
+      if (type === 'number') {
+        var numA = parseFloat(cellA.replace(/[^\d.-]/g, '')) || 0;
+        var numB = parseFloat(cellB.replace(/[^\d.-]/g, '')) || 0;
+        return isAsc ? numA - numB : numB - numA;
+      }
+      return isAsc ? cellA.localeCompare(cellB, 'zh') : cellB.localeCompare(cellA, 'zh');
+    });
+
+    rows.forEach(function(row) { tbody.appendChild(row); });
+  });
+})();
+
+// ============================================================
+// 5. Utilities
+// ============================================================
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Responsive table hint
+(function watchWidth() {
+  var tables = document.querySelectorAll('.tbl-wrapper');
+  function check() {
+    tables.forEach(function(w) {
+      var table = w.querySelector('table');
+      if (table && w.scrollWidth > w.clientWidth + 5) {
+        w.setAttribute('data-scrollable', 'true');
+      } else {
+        w.removeAttribute('data-scrollable');
+      }
+    });
+  }
+  window.addEventListener('resize', check);
+  check();
+})();
+
+// ============================================================
+// 6. Error boundary
+// ============================================================
+window.addEventListener('error', function(e) {
+  console.warn('[ETUDE Report Template] Non-critical error:', e.message);
+});
+
+console.log('%c 伊蒂之屋 (ETUDE) 运营报告模板 v1.0 %c 已就绪 ',
+  'background:#FFC5D3;color:#333;padding:4px 8px;border-radius:4px 0 0 4px;font-weight:bold',
+  'background:#333;color:#fff;padding:4px 8px;border-radius:0 4px 4px 0');
+</script>
+
+</body>
+</html>
